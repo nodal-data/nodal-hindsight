@@ -12,13 +12,17 @@ data/
 .DS_Store
 dist/
 
-# Local planning drafts; the public specification is spec.md.
+# Local planning drafts, scratch data and review output.
 /specs/
+/spec.md
+/temp/
+/.review/
 
 # Local credentials and agent configuration.
 .aws/
 .codex/
-.agents/
+.agents/*
+!.agents/plugins/
 *.pem
 *.key
 

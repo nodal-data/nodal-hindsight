@@ -1,0 +1,20 @@
+{
+  "name": "nodal-hindsight",
+  "interface": {
+    "displayName": "Nodal Hindsight"
+  },
+  "plugins": [
+    {
+      "name": "nodal-hindsight",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Data & Analytics"
+    }
+  ]
+}

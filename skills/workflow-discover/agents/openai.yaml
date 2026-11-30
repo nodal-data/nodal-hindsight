@@ -1,0 +1,4 @@
+interface:
+  display_name: "Workflow Discover"
+  short_description: "Check if an AI workflow's history is usable"
+  default_prompt: "Use $workflow-discover to check whether this workflow's history can be used with Hindsight."

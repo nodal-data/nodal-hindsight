@@ -7,7 +7,7 @@ Last updated: 2026-11-02.
 Hindsight compiles logged AI suggestions, human decisions, and subsequent outcomes
 into evidence-backed evaluation cases. It can run a new decision function, score
 saved predictions, and compare a candidate against a baseline. Read `README.md`
-for the workflow and `spec.md` for the first-release specification. Health Tech
+for the workflow. Health Tech
 examples are synthetic and do not establish production accuracy or approved policies.
 
 ## Where the conversation left off
@@ -68,6 +68,12 @@ Layout:
 - `.claude/skills/workflow-discover`: symlink for in-repo development.
 - `scripts/lint_skills.py`: skill lint (name equals folder, description at most 300
   characters, no absolute host paths, reference links resolve).
+- `.codex-plugin/plugin.json`, `.agents/plugins/marketplace.json`: the Codex plugin
+  and its marketplace, describing the same root `skills/` tree as `.claude-plugin/`.
+  Keep name and version equal across all four files. Only `.agents/plugins/` is
+  tracked; the rest of `.agents/` stays ignored.
+- `skills/<name>/agents/openai.yaml`: the skill's display name and default prompt in
+  Codex.
 - `tests/test_workflow_discover.py`, `tests/fixtures/workflow_discover/`: tests and
   raw fixtures with planted free-text sentinels.
 - `quality/plugin-evals/`: plugin eval cases (`prompt.md` plus `graders/*.md`).

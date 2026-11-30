@@ -2,7 +2,7 @@
 
 Compile logged AI suggestions, human decisions, and subsequent outcomes into evidence-backed evaluation cases. Run a decision function, score saved outputs, and compare a candidate against a baseline.
 
-This repository implements the first-release workflow in [spec.md](spec.md). The examples are synthetic; they do not establish production accuracy or approved Health Tech policies.
+This repository implements the first-release workflow. The examples are synthetic; they do not establish production accuracy or approved Health Tech policies.
 
 ## Quick start
 
@@ -33,13 +33,22 @@ Inspect:
 
 ## Onboarding: discover
 
-Before any history is compiled, the `workflow-discover` skill checks whether a workflow's stored history is usable. It runs in Claude Code and needs no `hindsight` install, no setup step and no Git repo.
+Before any history is compiled, the `workflow-discover` skill checks whether a workflow's stored history is usable. It runs in Claude Code or Codex and needs no `hindsight` install, no setup step and no Git repo.
 
-Install the plugin:
+Install the plugin in Claude Code:
 
 ```text
 /plugin install nodal-hindsight --marketplace nodal-data/nodal-hindsight
 ```
+
+Or in Codex:
+
+```bash
+codex plugin marketplace add nodal-data/nodal-hindsight
+codex plugin add nodal-hindsight@nodal-hindsight
+```
+
+To update an existing Codex installation, run `codex plugin marketplace upgrade nodal-hindsight`, then the `codex plugin add` line again.
 
 Then ask Claude to assess a workflow, for example "check whether our prior-auth review history can be used with Hindsight". The skill:
 
@@ -65,7 +74,7 @@ The report covers ten checks (suggestion stored separately, not overwritten, exp
 | `hindsight export` | Write canonical cases and definitions, or input-only records |
 | `hindsight schemas` | Generate public JSON Schema contracts |
 
-Every command supports `--help`. Commands in the spec work directly; `examples/health_tech/task.yaml` points to `tasks.jsonl` as the task configuration's single source of truth. `--config` also accepts the JSONL catalog directly.
+Every command supports `--help`. The commands above work directly; `examples/health_tech/task.yaml` points to `tasks.jsonl` as the task configuration's single source of truth. `--config` also accepts the JSONL catalog directly.
 
 ```bash
 uv run hindsight validate --traces examples/health_tech/decisions.jsonl --events examples/health_tech/events.jsonl --config examples/health_tech/tasks.jsonl

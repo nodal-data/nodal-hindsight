@@ -3,46 +3,42 @@
 A short walkthrough for running discovery against a daily job that uses Hermes
 as its agent, from a machine that runs Codex.
 
-Two things are not verified yet, so treat them as the points most likely to
-need adjusting:
-
-- This repo ships a Claude Code plugin only. There is no Codex plugin manifest,
-  so on Codex the skill is installed by copying its folder (step 2).
-- Nobody has looked at where that Hermes job keeps its history. The skill
-  finds out by reading the job's repository (step 3). It then measures a
+One thing is not known in advance: where that Hermes job keeps its history.
+The skill finds out by reading the job's repository (step 3). It then measures a
   warehouse or CSV/JSONL exports; anything else is recorded as "not yet
   supported".
 
-## 1. Get the code
-
-```bash
-git clone https://github.com/nodal-data/nodal-hindsight.git
-cd nodal-hindsight
-```
-
-This uses `main`. If you already have a clone, run `git switch main` and
-`git pull`.
+## 1. Check Python
 
 Python 3.11 or later is the only requirement. The skill's script uses the
 standard library, so there is nothing to install.
 
-Check the script runs:
-
 ```bash
-python3 skills/workflow-discover/scripts/readiness.py --help
+python3 --version
 ```
 
-## 2. Make the skill available to Codex
-
-Copy the skill folder into your Codex skills directory, then restart Codex:
+## 2. Install the plugin in Codex
 
 ```bash
-mkdir -p ~/.codex/skills
-cp -R skills/workflow-discover ~/.codex/skills/
+codex plugin marketplace add nodal-data/nodal-hindsight
+codex plugin add nodal-hindsight@nodal-hindsight
 ```
 
-If Codex does not list `workflow-discover` afterwards, skip installation and
-point it at the file instead. Start Codex anywhere and say:
+This installs from `main`. Restart Codex afterwards. `codex plugin list`
+should show `nodal-hindsight@nodal-hindsight` as installed.
+
+To pick up a newer version later:
+
+```bash
+codex plugin marketplace upgrade nodal-hindsight
+codex plugin add nodal-hindsight@nodal-hindsight
+```
+
+If you installed the skill earlier by copying it into `~/.codex/skills/`,
+delete that copy so Codex does not load two versions.
+
+If the plugin cannot be installed, clone the repository and point Codex at
+the file instead:
 
 > Read `<path to clone>/skills/workflow-discover/SKILL.md` and follow it.
 
@@ -138,12 +134,8 @@ hindsight-discovery/<workflow>/readiness.md
   the job's repository.
 - **Code findings sit beside the checks**, in the "What the code shows"
   column, not in a long note under Sources.
-- **The file validates:**
-
-  ```bash
-  python3 ~/.codex/skills/workflow-discover/scripts/readiness.py check \
-    hindsight-discovery/<workflow>/readiness.json
-  ```
+- **The file validates.** Ask Codex to run the skill's `check` command on
+  `hindsight-discovery/<workflow>/readiness.json`; it should report OK.
 
 - **The outcome step happened.** It explained why approvals are weak evidence
   before asking, and `readiness.md` has an Outcome section listing the signal
@@ -164,7 +156,9 @@ content or could not run a step.
 
 ## Trying it without real data
 
-The repo has small synthetic exports. From the clone:
+The repo has small synthetic exports. Clone it
+(`git clone https://github.com/nodal-data/nodal-hindsight.git`) and run, from
+the clone:
 
 ```bash
 python3 skills/workflow-discover/scripts/readiness.py profile-files \
