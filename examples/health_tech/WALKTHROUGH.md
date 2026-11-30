@@ -6,6 +6,35 @@ All data is synthetic. Nothing here needs an API key or network access: the deci
 
 The story in one line: **production logs of AI suggestions, human decisions and outcomes become graded test cases, and those cases catch a regression before it ships.**
 
+## The process at a glance
+
+```text
+ PRODUCTION LOGS           AI suggestion + human decision + outcome         step 1
+       │
+       ▼  compile
+ LABELED DATASET           actuals = what the human did, graded by          steps 3-4
+       │                   evidence tier (Gold / Silver / Bronze / Weak)
+       │
+       │  train / dev / test split by time, with an as-of cutoff
+       │  so later evidence cannot leak in
+       │
+       ├── train ────────► corrections and training data                    steps 10-11
+       │
+       ▼  run (dev or test, held out)
+ BACKTEST                  replay past inputs through a decision            steps 5, 7
+       │                   function to get predictions
+       ▼  evaluate
+ PREDICTIONS VS ACTUALS    scored per field; Weak actuals do not count      steps 6, 9
+       │
+       ▼  compare
+ REGRESSION GATE           baseline vs candidate on the same cases,         step 8
+                           pass or fail as a CI exit code
+```
+
+In data science terms: the logs are the raw data, `compile` builds the labels and the train-test split, `run` is the backtest, `evaluate` scores predictions against actuals, and `compare` is the regression test between two models.
+
+One caveat on "backtest": the actuals are what the human decided (backed by an outcome where one exists), not a simulation of what would have happened had the prediction been used. Step 12, calibrating the LLM judge, sits outside this flow.
+
 ## 0. Setup (before the audience arrives)
 
 Run everything from the repo root.
@@ -186,7 +215,7 @@ Point at, in the verdict:
 sed -n 24,28p $EX/candidates.py
 ```
 
-**Say:** the "improved" version closes any case in state `unresolved_request`. Everything else is unchanged.
+**Say:** the "improved" version closes any case in state `unresolved_request`. Everything else is unchanged. This is a backtest.
 
 ```bash
 hs run --dataset $OUT/dataset --split dev \

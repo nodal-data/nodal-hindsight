@@ -547,6 +547,34 @@ def test_skill_lint_and_manifests_agree():
     assert link.resolve() == SKILL.resolve()
 
 
+def test_codex_plugin_describes_the_same_skills_as_the_claude_plugin():
+    claude = json.loads((ROOT / ".claude-plugin" / "plugin.json").read_text())
+    codex = json.loads((ROOT / ".codex-plugin" / "plugin.json").read_text())
+    for key in ("name", "version", "description", "license", "skills"):
+        assert codex[key] == claude[key], key
+    assert "mcpServers" not in codex
+    interface = codex["interface"]
+    assert len(interface["shortDescription"]) <= 30
+    assert 1 <= len(interface["defaultPrompt"]) <= 3
+    market = json.loads((ROOT / ".agents" / "plugins" / "marketplace.json").read_text())
+    claude_market = json.loads((ROOT / ".claude-plugin" / "marketplace.json").read_text())
+    assert market["name"] == claude_market["name"]
+    assert [entry["name"] for entry in market["plugins"]] == [codex["name"]]
+    entry = market["plugins"][0]
+    assert entry["source"] == {"source": "local", "path": "./"}
+    assert entry["policy"] == {"installation": "AVAILABLE", "authentication": "ON_USE"}
+    # The marketplace is tracked; the rest of .agents/ (local agent config) is not.
+    tracked = subprocess.run(
+        ["git", "check-ignore", "-q", ".agents/plugins/marketplace.json"], cwd=ROOT
+    )
+    assert tracked.returncode == 1
+    ignored = subprocess.run(["git", "check-ignore", "-q", ".agents/skills/x"], cwd=ROOT)
+    assert ignored.returncode == 0
+    assert not (ROOT / ".agents" / "skills").exists()
+    hint = (SKILL / "agents" / "openai.yaml").read_text()
+    assert "$workflow-discover" in hint
+
+
 def test_references_named_in_the_skill_exist_and_cover_all_checks():
     checks = (SKILL / "references" / "checks.md").read_text()
     for check_id in readiness.CHECK_IDS:

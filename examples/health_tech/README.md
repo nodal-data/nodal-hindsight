@@ -1,6 +1,6 @@
 # Synthetic Health Tech workflow examples
 
-These files illustrate the contracts in [the current spec](../../spec.md). They contain no real Health Tech data. Action names, rules, costs, and the seven-day outcome window are illustrative, not approved production policy.
+These files illustrate Hindsight's input and output contracts. They contain no real Health Tech data. Action names, rules, costs, and the seven-day outcome window are illustrative, not approved production policy.
 
 | File | Contents |
 |---|---|

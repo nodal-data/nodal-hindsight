@@ -1,0 +1,27 @@
+{
+  "name": "nodal-hindsight",
+  "version": "0.1.0",
+  "description": "Onboard a human-in-the-loop AI workflow to Nodal Hindsight: check whether its stored history can be mined, using aggregates by default.",
+  "author": {
+    "name": "Nodal Data",
+    "url": "https://github.com/nodal-data"
+  },
+  "homepage": "https://github.com/nodal-data/nodal-hindsight",
+  "repository": "https://github.com/nodal-data/nodal-hindsight",
+  "license": "Apache-2.0",
+  "keywords": ["evaluation", "human-in-the-loop", "onboarding", "readiness"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Nodal Hindsight",
+    "shortDescription": "AI workflow history readiness",
+    "longDescription": "Check whether the stored history of a human-in-the-loop AI workflow (AI suggestion, human action, later outcome) can be mined for evaluation. Reads the workflow's code, measures the history with aggregates, and writes a readiness report with next steps.",
+    "developerName": "Nodal Data",
+    "category": "Data & Analytics",
+    "capabilities": ["Read", "Write"],
+    "websiteURL": "https://github.com/nodal-data/nodal-hindsight",
+    "defaultPrompt": [
+      "Check whether this AI workflow's history can be used with Hindsight."
+    ]
+  },
+  "requires_local_executor": true
+}

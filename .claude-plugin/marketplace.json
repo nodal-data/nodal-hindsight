@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "nodal-hindsight",
-      "description": "Onboard a human-in-the-loop AI workflow to Nodal Hindsight: check whether its stored history can be mined, using aggregates only.",
+      "description": "Onboard a human-in-the-loop AI workflow to Nodal Hindsight: check whether its stored history can be mined, using aggregates by default.",
       "version": "0.1.0",
       "author": {
         "name": "Nodal Data"
